@@ -1,10 +1,12 @@
 {
   "$schema": "https://schema.railpack.com",
-  "$comment": "Remove the npm-patch step once Node's mise build ships npm 11.21.3 or newer.",
   "steps": {
-    "npm-patch": {
+    "npm-strip": {
       "inputs": [{ "step": "packages:mise" }],
-      "commands": ["npm install -g npm@11.21.3"]
+      "commands": [
+        "rm -rf /mise/installs/node/*/lib/node_modules/npm",
+        "rm -rf /mise/installs/pnpm"
+      ]
     }
   },
   "deploy": {
@@ -56,21 +58,26 @@
     ],
     "inputs": [
       {
-        "step": "npm-patch",
-        "include": ["/mise/shims", "/mise/installs"],
-        "exclude": [
-          "/mise/installs/node/*/lib/node_modules/npm",
-          "/mise/installs/pnpm"
+        "step": "packages:mise",
+        "include": [
+          "/mise/shims",
+          "/usr/local/bin/mise",
+          "/etc/mise/config.toml",
+          "/root/.local/state/mise"
         ]
       },
       {
         "step": "install",
-        "include": ["node_modules"]
+        "include": ["/app/node_modules"]
       },
       {
         "step": "build",
         "include": ["/root/.cache", "."],
         "exclude": ["node_modules", ".yarn"]
+      },
+      {
+        "step": "npm-strip",
+        "include": ["/mise/installs"]
       }
     ]
   }
