@@ -2,6 +2,7 @@
   "name": "over-the-hill",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "NODE_OPTIONS='--trace-deprecation' next dev",
     "prebuild": "node scripts/update-sw-version.js",
@@ -68,7 +69,6 @@
     "next": "^16.4.3",
     "next-themes": "0.4.6",
     "nodemailer": "^8.0.7",
-    "pnpm": "^10.34.9",
     "puppeteer": "^24.41.0",
     "react": "^19.2.6",
     "react-day-picker": "9.13.2",
@@ -108,7 +108,8 @@
   },
   "pnpm": {
     "overrides": {
-      "basic-ftp": "^5.3.1",
+      "basic-ftp": "^6.2.1",
+      "cross-spawn": "^7.1.1",
       "punycode": "^2.3.1",
       "handlebars": "^4.7.10",
       "browserslist": "^4.28.7",
