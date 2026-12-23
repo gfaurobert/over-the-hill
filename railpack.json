@@ -7,6 +7,10 @@
         "rm -rf /mise/installs/node/*/lib/node_modules/npm",
         "rm -rf /mise/installs/pnpm"
       ]
+    },
+    "prod-prune": {
+      "inputs": [{ "step": "build" }],
+      "commands": ["pnpm prune --prod"]
     }
   },
   "deploy": {
@@ -67,12 +71,12 @@
         ]
       },
       {
-        "step": "install",
+        "step": "prod-prune",
         "include": ["/app/node_modules"]
       },
       {
         "step": "build",
-        "include": ["/root/.cache", "."],
+        "include": ["/root/.cache/puppeteer", "."],
         "exclude": ["node_modules", ".yarn"]
       },
       {
